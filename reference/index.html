@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>양재혁 | 자기소개</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" as="style" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --sky-blue: #0ea5e9;
+    --sky-blue-dark: #0284c7;
+    --text-dark: #334155;
+    --text-light: #64748b;
+  }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #dbeafe 100%);
+    color: var(--text-dark);
+  }
+
+  .bg-dots {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .dot {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--sky-blue);
+    animation: dotFloat 16s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes dotFloat {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(var(--drift-x), calc(-1 * var(--drift-y))); }
+    50% { transform: translate(calc(-1 * var(--drift-x)), var(--drift-y)); }
+    75% { transform: translate(var(--drift-x), var(--drift-y)); }
+    100% { transform: translate(0, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      animation: none;
+    }
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 380px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 24px;
+    padding: 48px 32px;
+    box-shadow: 0 8px 32px rgba(14, 165, 233, 0.12), 0 2px 8px rgba(14, 165, 233, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 48px rgba(14, 165, 233, 0.18), 0 4px 16px rgba(14, 165, 233, 0.1);
+  }
+
+  .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sky-blue), var(--sky-blue-dark));
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+    margin-bottom: 20px;
+  }
+
+  .name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+  }
+
+  .intro {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text-light);
+    margin-bottom: 24px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 32px;
+    list-style: none;
+  }
+
+  .tag {
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.1);
+    color: var(--sky-blue-dark);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(14, 165, 233, 0.18);
+    cursor: default;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+
+  .tag:hover {
+    background: var(--sky-blue);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  @keyframes tagRise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:hover .tag {
+    animation: tagRise 0.45s ease both;
+  }
+
+  .card:hover .tag:nth-child(1) { animation-delay: 0s; }
+  .card:hover .tag:nth-child(2) { animation-delay: 0.08s; }
+  .card:hover .tag:nth-child(3) { animation-delay: 0.16s; }
+  .card:hover .tag:nth-child(4) { animation-delay: 0.24s; }
+
+  .socials {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .social-link:hover {
+    background: var(--sky-blue);
+    color: #ffffff;
+    border-color: var(--sky-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(14, 165, 233, 0.3);
+  }
+
+  .social-link svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 480px) {
+    .card {
+      padding: 36px 24px;
+      border-radius: 20px;
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      font-size: 28px;
+    }
+
+    .name {
+      font-size: 20px;
+    }
+
+    .intro {
+      font-size: 14px;
+    }
+
+    .social-link {
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-dots" id="bgDots" aria-hidden="true"></div>
+
+  <div class="card">
+    <div class="avatar">양재</div>
+
+    <h1 class="name">양재혁</h1>
+    <p class="intro">세무사이고 현재 클로드 개발을 공부중입니다</p>
+
+    <ul class="tags">
+      <li class="tag">세법</li>
+      <li class="tag">공부</li>
+      <li class="tag">마케팅</li>
+      <li class="tag">홀덤</li>
+    </ul>
+
+    <div class="socials">
+      <a class="social-link" href="https://github.com/claudecode-gilbut" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        GitHub
+      </a>
+      <a class="social-link" href="https://linkedin.com/in/claudecode-gilbut" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const container = document.getElementById('bgDots');
+      const DOT_COUNT = 30;
+
+      for (let i = 0; i < DOT_COUNT; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+
+        const size = (Math.random() * 5 + 3).toFixed(1);
+        const left = (Math.random() * 100).toFixed(2);
+        const top = (Math.random() * 100).toFixed(2);
+        const duration = (Math.random() * 10 + 12).toFixed(1);
+        const delay = (-Math.random() * 20).toFixed(1);
+        const opacity = (Math.random() * 0.25 + 0.15).toFixed(2);
+        const driftX = (Math.random() * 50 + 15).toFixed(0) + 'px';
+        const driftY = (Math.random() * 50 + 15).toFixed(0) + 'px';
+
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = left + '%';
+        dot.style.top = top + '%';
+        dot.style.opacity = opacity;
+        dot.style.animationDuration = duration + 's';
+        dot.style.animationDelay = delay + 's';
+        dot.style.setProperty('--drift-x', driftX);
+        dot.style.setProperty('--drift-y', driftY);
+
+        container.appendChild(dot);
+      }
+    })();
+  </script>
+
+</body>
+</html>
